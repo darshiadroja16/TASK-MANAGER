@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #248893;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Navigation Bar - Left Side */
+    .navbar-left {
+      background-color: #4a90e2;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 250px;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-left ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .navbar-left ul li a {
+      display: block;
+      text-align: center;
+      padding: 10px 15px;
+      margin: 0 10px;
+      font-size: 16px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-left ul li a:hover, .navbar-left ul li a:focus {
+      font-weight: bolder;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      background-color: #357abd;
+    }
+
+    .navbar-left ul li a:active {
+      font-weight: bolder;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+      background-color: #2a6da8;
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      margin-left: 270px; /* Allow space for the left navbar */
+      padding: 20px;
+      transition: margin-left 0.3s ease;
+    }
+
+    .collapsed .navbar-left {
+      transform: translateX(-100%);
+    }
+
+    .collapsed .content {
+      margin-left: 20px;
+    }
+
+    section {
+      margin: 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    h1, h2 {
+      color: #4a90e2;
+    }
+
+    .task-list {
+      margin-top: 10px;
+    }
+
+    .task-item {
+      padding: 10px;
+      margin: 5px 0;
+      background: #e8f0fe;
+      border-left: 5px solid #4a90e2;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Sticky Footer */
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #4a90e2;
+      color: white;
+      box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .section-header {
+      font-size: 18px;
+      font-weight: bold;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #4a90e2;
+      margin-bottom: 15px;
+    }
+
+    .info-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .info-item {
+      flex: 1 1 calc(33% - 20px);
+      background: #e8f0fe;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Additional styles for the fixed top navbar */
+    .navbar-top {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .navbar-brand img {
+      height: 40px; /* Adjust height as needed */
+      width: auto;
+      margin-right: 10px;
+    }
+
+    body {
+      padding-top: 56px; /* Adjust based on the height of the top navbar */
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark navbar-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" id="sidebarToggle">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="logo.png" alt="Task Nova Logo">
+        Task Nova
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="homepg.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="#contact" class="nav-link">Contact Us</a></li>
+        <li><a href="login.html" class="nav-link">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Navigation Bar on the Left -->
+    <nav class="navbar-left">
+      <br>
+      <br>
+      <ul>
+        <li><a href="#dashboard" class="active">Dashboard</a></li>
+        <li><a href="#personal-info">Personal Information</a></li>
+        <li><a href="empdetail.html">Employment Details</a></li>
+        <li><a href="attendance.html">Attendance & Leave</a></li>
+        <li><a href="#tasks">Tasks</a></li>
+        <li><a href="#documents">Documents</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="performance.html">Performance</a></li>
+        <li><a href="probation.html">Probation Progress</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="content">
+      <section id="dashboard">
+        <h1>Welcome to Employee Management System</h1>
+      </section>
+      <section id="personal-info">
+        <h2 class="section-header">Personal Information</h2>
+        <div class="info-block">
+          <div class="info-item">Full Name: Nishant Srivastava</div>
+          <div class="info-item">Date of Birth: 07/08/2002</div>
+          <div class="info-item">Gender: Male</div>
+          <div class="info-item">Marital Status: Single</div>
+          <div class="info-item">Primary Contact: +912634678901</div>
+          <div class="info-item">Email Address: nishsr@mail.com</div>
+          <div class="info-item">Home Address: Mninagar, Ahmedabad, India</div>
+          <div class="info-item">Emergency Contact: +91987654321</div>
+        </div>
+      </section>
+      <section id="tasks">
+        <h2 class="section-header">Tasks</h2>
+        <!-- To-Do Tasks -->
+        <h3>To-Do Tasks</h3>
+        <div class="task-list" id="todo-list">
+          <div class="task-item">
+            <input type="checkbox" /> Complete project documentation.
+          </div>
+          <div class="task-item">
+            <input type="checkbox" /> Prepare sprint review report.
+          </div>
+        </div>
+
+        <!-- Add Task Section -->
+        <div>
+          <input type="text" id="new-task" placeholder="Add a new task..." />
+          <button id="add-task-btn">Add Task</button>
+        </div>
+
+        <!-- Completed Tasks -->
+        <h3>Completed Tasks</h3>
+        <div class="task-list" id="completed-list">
+          <div class="task-item">
+            <input type="checkbox" checked disabled /> Task 1
+          </div>
+          <div class="task-item">
+            <input type="checkbox" checked disabled /> Task 2
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Employee Management System</p>
+  </footer>
+</body>
+</html>

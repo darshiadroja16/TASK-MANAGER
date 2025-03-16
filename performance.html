@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Performance - Employee Management</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #248893;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background-color: #010913;
+      color: rgb(251, 244, 244);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: rgb(251, 248, 248);
+      text-decoration: none;
+      font-weight: bold;
+      margin-left: 15px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      margin-top: 80px; /* Adjusted to accommodate the top navigation bar */
+      padding: 20px;
+      width: 100%; /* Use full width */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 80px); /* Ensure it takes full height minus the navbar */
+    }
+
+    section {
+      margin-bottom: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 90%; /* Adjust width of the content */
+      max-width: 1200px; /* Set a max-width for better layout control */
+    }
+
+    .section-header {
+      font-size: 18px;
+      font-weight: bold;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #4a90e2;
+      margin-bottom: 15px;
+      color: #4a90e2;
+    }
+
+    #performanceChart {
+      max-height: 400px;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #4a90e2;
+      color: white;
+      box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Navigation Bar -->
+  <div class="navbar">
+    <a href="#">Employee Management</a>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#performance">Performance</a>
+      <a href="#logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <section id="performance">
+      <h2 class="section-header">Employee Performance</h2>
+      <canvas id="performanceChart"></canvas>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Employee Management System</p>
+  </footer>
+
+  <!-- Chart.js Script -->
+  <script>
+    // Sample performance data for employees
+    const employeeNames = ['Srishti Joshi', 'Ankita Singh', 'Nishant Shrivastav', 'Aarav Jain', 'Amit Kumar'];
+    const employeeScores = [85, 90, 78, 88, 95]; // Sample scores
+
+    // Chart.js setup
+    const ctx = document.getElementById('performanceChart').getContext('2d');
+    const performanceChart = new Chart(ctx, {
+      type: 'bar', // Use bar chart
+      data: {
+        labels: employeeNames, // Employee names as x-axis labels
+        datasets: [{
+          label: 'Performance Score',
+          data: employeeScores, // Performance scores as data points
+          backgroundColor: [
+            'rgba(75, 192, 192, 0.6)',
+            'rgba(153, 102, 255, 0.6)',
+            'rgba(255, 159, 64, 0.6)',
+            'rgba(255, 99, 132, 0.6)',
+            'rgba(54, 162, 235, 0.6)'
+          ],
+          borderColor: [
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)',
+            'rgba(255, 159, 64, 1)',
+            'rgba(255, 99, 132, 1)',
+            'rgba(54, 162, 235, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: 'Employee Performance Chart'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Performance Score'
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Employees'
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

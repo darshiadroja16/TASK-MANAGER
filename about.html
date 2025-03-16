@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Task, Employee & Project Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f4f9;
+        }
+
+        header {
+            background-color: #4CAF50;
+            padding: 15px 20px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a.active, nav ul li a:hover {
+            background-color: #45a049;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-section h1, .contact-section h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .about-section h2, .contact-section h2 {
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+
+        .about-section p, .contact-section p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-section ul {
+            list-style-type: disc;
+            margin: 10px 0 20px 20px;
+        }
+
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea, button {
+            font-size: 1em;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="login.html">Home</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><a href="employees.html">Employees</a></li>
+                <li><a href="projects.html">Projects</a></li>
+               
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <h1>About Us</h1>
+            <p>Welcome to our Task, Employee & Project Management System, your comprehensive solution for streamlining organizational operations and ensuring seamless collaboration.</p>
+
+            <h2>Our Mission</h2>
+            <p>To empower organizations with tools to manage tasks, employees, and projects efficiently, fostering productivity and innovation.</p>
+
+            <h2>Who We Are</h2>
+            <p>We are a team of tech enthusiasts and industry professionals committed to developing versatile and scalable management solutions tailored to meet diverse business needs.</p>
+
+            <h2>Key Features</h2>
+            <ul>
+                <li>Task assignment and tracking</li>
+                <li>Employee data and performance management</li>
+                <li>Project planning and milestone tracking</li>
+                <li>Comprehensive reporting and analytics</li>
+                <li>Role-based access control</li>
+                <li>Secure and cloud-enabled infrastructure</li>
+            </ul>
+        </section>
+
+        <section class="contact-section">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you! Please fill out the form below to reach us via email:</p>
+            <form action="mailto:your-email@example.com" method="post" enctype="text/plain">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your email address" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+
+                <button type="submit">Send Email</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Task, Employee & Project Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

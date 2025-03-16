@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Dashboard</title>
+  <link rel="stylesheet" href="guest.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <h1>Welcome, Guest User!</h1>
+    <p>You are exploring the platform as a guest.</p>
+    <div class="features">
+      <h2>Available Features:</h2>
+      <ul>
+        <li>Browse content</li>
+        <li>Explore features</li>
+        <li>Limited access to premium tools</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <button onclick="redirectToSignUp()">Sign Up for Full Access</button>
+      <button onclick="exploreEmployeeProfile()">Explore</button>
+    </div>
+  </div>
+
+  <script>
+    function redirectToSignUp() {
+      // Redirect to the signup page
+      window.location.href = "signup.html";
+    }
+
+    function exploreEmployeeProfile() {
+      // Redirect to the employee profile page with pre-filled data
+      window.location.href = "homepg.html";
+    }
+  </script>
+</body>
+</html>

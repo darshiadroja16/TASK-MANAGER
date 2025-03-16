@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ecf0f1;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .navbar-top {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: black;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .navbar-top .navbar-nav {
+            display: flex;
+            justify-content: right;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-top .navbar-nav li {
+            padding: 12px 20px;
+        }
+
+        .navbar-top .navbar-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-top .navbar-nav a:hover {
+            font-weight: bolder;
+            transform: translateY(-3px);
+        }
+
+       
+
+        /* Container for Content */
+        .content {
+            margin-left: 270px; /* Leave space for the left navbar */
+            margin-top: 100px; /* Space for top navbar */
+            width: calc(100% - 270px);
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Employee Card */
+        .employee-card {
+            display: flex;
+            align-items: left;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .employee-photo img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin-right: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .employee-info {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .employee-info h2 {
+            color: #34495e;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .employee-info p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .employee-info p strong {
+            color: #2c3e50;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #2980b9;
+            color: #fff;
+            padding: 12px 30px;
+            margin-top: 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1.1em;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar-left {
+                width: 200px;
+            }
+
+            .content {
+                margin-left: 220px;
+            }
+
+            .employee-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .employee-photo img {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar-top">
+        <ul class="navbar-nav">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </nav>
+
+  
+    <!-- Main Content -->
+    <div class="content">
+        <header>
+            <h1>Employee Details</h1>
+        </header>
+
+        <!-- Employee Card -->
+        <div class="employee-card">
+            <div class="employee-photo">
+                <img src="https://via.placeholder.com/150" alt="Employee Photo">
+            </div>
+            <div class="employee-info">
+                <h2>Srishti Joshi</h2>
+                <p><strong>Employee ID:</strong> 101</p>
+                <p><strong>Position:</strong> Software Engineer</p>
+                <p><strong>Department:</strong> IT</p>
+                <p><strong>Joined:</strong> 4th Apr 2020</p>
+                <p><strong>Email:</strong> srishtijo@mail.com</p>
+                <p><strong>Phone:</strong> +91 234 567 890</p>
+                <a href="#" class="btn">Contact</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
